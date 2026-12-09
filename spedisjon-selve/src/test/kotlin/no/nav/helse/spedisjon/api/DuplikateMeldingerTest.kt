@@ -1,25 +1,16 @@
 package no.nav.helse.spedisjon.api
 
-import com.github.navikt.tbd_libs.test_support.TestDataSource
 import java.util.*
-import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 internal class DuplikateMeldingerTest {
-    private lateinit var meldingDao: MeldingDao
-    private lateinit var testDataSource: TestDataSource
+    private val meldingDao = MeldingDao(Database.dataSource)
 
     @BeforeEach
     fun setup() {
-        testDataSource = databaseContainer.nyTilkobling()
-        meldingDao = MeldingDao(testDataSource.ds)
-    }
-
-    @AfterEach
-    fun tearDown() {
-        databaseContainer.droppTilkobling(testDataSource)
+        Database.tøm()
     }
 
     @Test

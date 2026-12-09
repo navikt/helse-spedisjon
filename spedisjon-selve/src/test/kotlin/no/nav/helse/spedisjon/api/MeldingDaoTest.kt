@@ -128,11 +128,7 @@ class MeldingDaoTest {
     }
 
     private fun databaseTest(testblokk: (DataSource) -> Unit) {
-        val testDataSource = databaseContainer.nyTilkobling()
-        try {
-            testblokk(testDataSource.ds)
-        } finally {
-            databaseContainer.droppTilkobling(testDataSource)
-        }
+        Database.tøm()
+        testblokk(Database.dataSource)
     }
 }

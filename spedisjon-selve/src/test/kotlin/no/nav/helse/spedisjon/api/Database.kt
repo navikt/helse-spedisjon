@@ -1,6 +1,12 @@
 package no.nav.helse.spedisjon.api
 
-import com.github.navikt.tbd_libs.test_support.CleanupStrategy
-import com.github.navikt.tbd_libs.test_support.DatabaseContainers
+import javax.sql.DataSource
+import no.nav.sykepenger.libs.postgres.TestDatabase
 
-val databaseContainer = DatabaseContainers.container("spedisjon-selve", CleanupStrategy.tables("melding"))
+internal object Database {
+    private val database = TestDatabase.start().also { it.migrer() }
+
+    val dataSource: DataSource = database.dataSource
+
+    fun tøm() = database.tøm("melding_alias", "melding")
+}

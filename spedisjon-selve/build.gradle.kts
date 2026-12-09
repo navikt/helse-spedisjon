@@ -21,7 +21,7 @@ dependencies {
     implementation(libs.kotliquery)
     implementation(libs.jackson.module.kotlin)
 
-    testImplementation(libs.tbd.libs.postgres.testdatabaser)
+    testImplementation(testFixtures(libs.sykepengerLibs.postgres))
     testImplementation(libs.tbd.libs.naisful.test.app)
     testImplementation(libs.mockk)
 }
