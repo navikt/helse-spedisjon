@@ -65,7 +65,8 @@ internal fun Route.api(meldingtjeneste: ApiMeldingtjeneste) {
                     internDokumentId = melding.internDokumentId,
                     eksternDokumentId = melding.eksternDokumentId,
                     duplikatkontroll = melding.duplikatkontroll,
-                    jsonBody = melding.jsonBody
+                    jsonBody = melding.jsonBody,
+                    aliaser = melding.aliaser
                 )
             )
         }
@@ -83,7 +84,8 @@ internal fun Route.api(meldingtjeneste: ApiMeldingtjeneste) {
                     internDokumentId = melding.internDokumentId,
                     eksternDokumentId = melding.eksternDokumentId,
                     duplikatkontroll = melding.duplikatkontroll,
-                    jsonBody = melding.jsonBody
+                    jsonBody = melding.jsonBody,
+                    aliaser = melding.aliaser
                 )
             }
         call.respond(HttpStatusCode.OK, HentMeldingerResponse(meldinger = meldinger))
@@ -125,5 +127,11 @@ data class MeldingResponse(
     val internDokumentId: UUID,
     val eksternDokumentId: UUID,
     val duplikatkontroll: String,
-    val jsonBody: String
+    val jsonBody: String,
+    /**
+     * Andre interne dokument-ID-er for den samme meldingen. Uka 28.11.–02.12.2022 kunne Spedisjon sende samme melding flere ganger
+     * med ulik ID. Da Spedisjon fikk faste interne ID-er, ble én av dem hoved-ID og resten alias. Aliasene er spredt til Spleis og
+     * andre systemer, så meldingen kan fortsatt slås opp med dem. `internDokumentId` er alltid hoved-ID-en, også ved oppslag på et alias.
+     */
+    val aliaser: List<UUID>
 )

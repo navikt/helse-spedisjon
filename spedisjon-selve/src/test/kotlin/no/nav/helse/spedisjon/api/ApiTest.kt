@@ -179,7 +179,8 @@ class ApiTest {
                             internDokumentId = internDokumentId,
                             eksternDokumentId = eksternDokumentId,
                             duplikatkontroll = "unik_nøkkel",
-                            jsonBody = "{}"
+                            jsonBody = "{}",
+                            aliaser = emptyList()
                         )
                     )
                 )
@@ -200,6 +201,7 @@ class ApiTest {
     fun `hent meldinger`() =
         e2e(meldingstjeneste) {
             val internDokumentId = UUID.randomUUID()
+            val alias = UUID.randomUUID()
             val eksternDokumentId = UUID.randomUUID()
             every {
                 meldingstjeneste.hentMeldinger(eq(listOf(internDokumentId)))
@@ -212,7 +214,8 @@ class ApiTest {
                             internDokumentId = internDokumentId,
                             eksternDokumentId = eksternDokumentId,
                             duplikatkontroll = "unik_nøkkel",
-                            jsonBody = "{}"
+                            jsonBody = "{}",
+                            aliaser = listOf(alias)
                         )
                     )
                 )
@@ -237,6 +240,7 @@ class ApiTest {
                     assertEquals(eksternDokumentId, melding.eksternDokumentId)
                     assertEquals("unik_nøkkel", melding.duplikatkontroll)
                     assertEquals("{}", melding.jsonBody)
+                    assertEquals(listOf(alias), melding.aliaser)
                 }
         }
 
@@ -279,7 +283,8 @@ class ApiTest {
         val internDokumentId: UUID,
         val eksternDokumentId: UUID,
         val duplikatkontroll: String,
-        val jsonBody: String
+        val jsonBody: String,
+        val aliaser: List<UUID>
     )
 
     companion object {

@@ -15,11 +15,13 @@ internal class MeldingDao(
         return sessionOf(dataSource).use { session ->
             @Language("PostgreSQL")
             val stmt = """
-                select fnr,type,intern_dokument_id,ekstern_dokument_id,duplikatkontroll,data 
-                from melding 
+                select fnr,type,intern_dokument_id,ekstern_dokument_id,duplikatkontroll,data,
+                    array(select a.intern_dokument_id from melding_alias a where a.melding_id = m.id order by a.id) as aliaser
+                from melding m
                 where intern_dokument_id = any(:ider)
                 union all
-                select m.fnr,m.type,m.intern_dokument_id,m.ekstern_dokument_id,m.duplikatkontroll,m.data 
+                select m.fnr,m.type,m.intern_dokument_id,m.ekstern_dokument_id,m.duplikatkontroll,m.data,
+                    array(select a.intern_dokument_id from melding_alias a where a.melding_id = m.id order by a.id) as aliaser
                 from melding_alias ma
                 inner join melding m on m.id = ma.melding_id
                 where ma.intern_dokument_id = any(:ider)
@@ -33,7 +35,8 @@ internal class MeldingDao(
                             internDokumentId = row.uuid("intern_dokument_id"),
                             eksternDokumentId = row.uuid("ekstern_dokument_id"),
                             duplikatkontroll = row.string("duplikatkontroll"),
-                            jsonBody = row.string("data")
+                            jsonBody = row.string("data"),
+                            aliaser = row.array<UUID>("aliaser").toList()
                         )
                     }.asList
             )
@@ -123,5 +126,6 @@ data class MeldingDto(
     val internDokumentId: UUID,
     val eksternDokumentId: UUID,
     val duplikatkontroll: String,
-    val jsonBody: String
+    val jsonBody: String,
+    val aliaser: List<UUID>
 )

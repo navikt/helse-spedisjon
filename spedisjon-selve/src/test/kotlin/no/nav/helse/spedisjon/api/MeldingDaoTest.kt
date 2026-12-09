@@ -37,7 +37,8 @@ class MeldingDaoTest {
                     internDokumentId = result.internId,
                     eksternDokumentId = nyMeldingDto.eksternDokumentId,
                     duplikatkontroll = nyMeldingDto.duplikatkontroll.padEnd(128, ' '),
-                    jsonBody = nyMeldingDto.jsonBody
+                    jsonBody = nyMeldingDto.jsonBody,
+                    aliaser = emptyList()
                 ),
                 actual
             )
@@ -91,6 +92,18 @@ class MeldingDaoTest {
             val actual = dao.hentMeldinger(listOf(hovedId, alias))
 
             assertEquals(listOf(hovedId, hovedId), actual.map { melding -> melding.internDokumentId })
+        }
+
+    @Test
+    fun `aliaser gir alle alias-ID-ene uansett hvilken ID meldingen hentes med`() =
+        databaseTest {
+            val dao = MeldingDao(it)
+            val hovedId = dao.leggInn(lagNyMelding()).internId
+            val aliaser = listOf(leggTilAlias(it, hovedId), leggTilAlias(it, hovedId))
+
+            (listOf(hovedId) + aliaser).forEach { id ->
+                assertEquals(aliaser, dao.hentMeldinger(listOf(id)).single().aliaser)
+            }
         }
 
     @Test
