@@ -17,17 +17,15 @@ internal class MeldingDao(
             val stmt = """
                 select fnr,type,intern_dokument_id,ekstern_dokument_id,duplikatkontroll,data 
                 from melding 
-                where ${internDokumentIder.joinToString(separator = " OR ") { "intern_dokument_id = ?" }}
+                where intern_dokument_id = any(:ider)
                 union all
                 select m.fnr,m.type,m.intern_dokument_id,m.ekstern_dokument_id,m.duplikatkontroll,m.data 
                 from melding_alias ma
                 inner join melding m on m.id = ma.melding_id
-                where ${internDokumentIder.joinToString(separator = " OR ") { "ma.intern_dokument_id = ?" }}
+                where ma.intern_dokument_id = any(:ider)
             ;"""
-            // gjentar listen to ganger
-            val dokumentIder = (internDokumentIder + internDokumentIder)
             session.run(
-                queryOf(stmt, *dokumentIder.toTypedArray())
+                queryOf(stmt, mapOf("ider" to session.createArrayOf("uuid", internDokumentIder)))
                     .map { row ->
                         MeldingDto(
                             type = row.string("type"),
