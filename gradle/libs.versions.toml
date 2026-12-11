@@ -1,9 +1,9 @@
 [versions]
 sykepengerGradlePlugins = "20261209.1504"
-tbd-libs = "20261202.0840"
+tbd-libs = "20261210.0930"
 
 [libraries]
-cloud-sql-postgres-socket-factory = "com.google.cloud.sql:postgres-socket-factory:1.31.1"
+cloud-sql-postgres-socket-factory = "com.google.cloud.sql:postgres-socket-factory:1.31.2"
 flyway-database-postgresql = "org.flywaydb:flyway-database-postgresql:13.13.0"
 hikaricp = "com.zaxxer:HikariCP:7.1.0"
 jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
